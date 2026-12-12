@@ -1,0 +1,43 @@
+# R. Keren (LLC R. Keren)
+
+> Engineering integrator for secondary metallurgical materials: slags, sludges and dumps (silicomanganese slag, ferrochrome, ferrosilicon, EAF steelmaking slags, sludges and mixed dump material). We do not supply equipment and do not sell ready-made process lines: work starts with the client's material. Material assessment, laboratory testing programme, process route, vendor-neutral equipment selection, coordination of implementation. After each stage the client decides whether to continue.
+
+Company: LLC R. Keren, registered in Georgia in 2017, identification code 445498355. Address: 11a Sherif Khimshiashvili St., office 19, Batumi 6000, Georgia.
+Contacts: info@slagrecovery.com, contact@slagrecovery.com, phone +995 595 41 00 82.
+Languages: English (main), Russian.
+Testing is done by a third-party laboratory under a programme we prepare for the specific material; we have no laboratory of our own.
+
+## Main pages (English)
+
+- [Home](https://slagrecovery.com/): what we do and how a project starts
+- [Company](https://slagrecovery.com/en/company.html): who we are, areas of responsibility, how decisions are made
+- [How we work](https://slagrecovery.com/en/how-we-work.html): six steps — material data, assessment, laboratory testing, economics, engineering, implementation
+- [Scope and limits](https://slagrecovery.com/en/scope.html): what has been engineered and what has not
+- [Submit material data](https://slagrecovery.com/en/submit-data.html): form to send data on your material
+- [Slag assessment calculator](https://slagrecovery.com/en/slag-assessment.html): how much metal went into the slag and what it is worth, on your own numbers
+
+## Industry questions (English)
+
+- [Industry questions](https://slagrecovery.com/en/questions.html): overview
+- [Why metal stays in the slag](https://slagrecovery.com/en/metal-entrapment.html)
+- [Total element content versus metallic phase](https://slagrecovery.com/en/total-content-vs-metallic-phase.html)
+- [When magnetic separation works and when it does not](https://slagrecovery.com/en/magnetic-separation.html)
+- [Strategies for the fine fraction](https://slagrecovery.com/en/fine-fraction.html)
+- [Processing wet sludge](https://slagrecovery.com/en/wet-sludge.html)
+- [Assessing a dump: the tests you need](https://slagrecovery.com/en/dump-assessment-tests.html)
+- [The limits of a plant laboratory](https://slagrecovery.com/en/plant-laboratory-limits.html)
+- [Rules for taking a representative sample](https://slagrecovery.com/en/representative-sampling.html)
+
+## Russian version
+
+- [Главная](https://slagrecovery.com/glavnaya.html)
+- [О компании](https://slagrecovery.com/o-kompanii.html)
+- [Как мы работаем](https://slagrecovery.com/kak-my-rabotaem.html)
+- [Границы применимости](https://slagrecovery.com/granicy-primenimosti.html)
+- [Вопросы промышленника](https://slagrecovery.com/voprosy-promyshlennika.html)
+- [Отправить данные о материале](https://slagrecovery.com/otpravit-dannye.html)
+- [Оценка отвала](https://slagrecovery.com/ocenka-otvala.html)
+
+## Optional
+
+- [Sitemap](https://slagrecovery.com/sitemap.xml)
