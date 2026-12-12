@@ -180,4 +180,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://slagrecovery.com/en/representative-sampling.html"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq></url>
+  <url><loc>https://slagrecovery.com/zakupki-v-kitae.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://slagrecovery.com/zakupki-v-kitae.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://slagrecovery.com/en/china-procurement.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://slagrecovery.com/en/china-procurement.html"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq></url>
+  <url><loc>https://slagrecovery.com/en/china-procurement.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://slagrecovery.com/zakupki-v-kitae.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://slagrecovery.com/en/china-procurement.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://slagrecovery.com/en/china-procurement.html"/>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq></url>
 </urlset>
