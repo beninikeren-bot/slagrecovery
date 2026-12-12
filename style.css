@@ -31,7 +31,7 @@ header{border-bottom:1px solid var(--line);background:var(--paper);position:stic
 .brand b{font-family:var(--cond);font-weight:600;font-size:21px;letter-spacing:.02em}
 .brand span{font-family:var(--mono);font-size:11px;color:var(--ink-3);letter-spacing:.08em}
 nav{display:flex;gap:22px;flex-wrap:wrap}
-@media(min-width:821px){nav{column-gap:14px}.lang{margin-left:10px}}
+@media(min-width:821px){nav{column-gap:14px}nav .lang{margin-left:8px}}
 nav a{
   font-family:var(--cond);font-weight:500;font-size:15px;letter-spacing:.01em;
   color:var(--ink-2);text-decoration:none;padding-bottom:3px;border-bottom:2px solid transparent;
