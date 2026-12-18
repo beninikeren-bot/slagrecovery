@@ -1,0 +1,18 @@
+name: Проверка noindex
+# Роняет проверку, если на странице сайта появился noindex.
+# Разрешённое исключение: test.html (служебная страница, не для поиска).
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  noindex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Нет noindex в HTML и заголовках
+        run: |
+          hits=$(grep -rIil --include='*.html' --include='_headers' --include='*.xml' -E 'noindex|none"|x-robots-tag' . --exclude-dir=.git --exclude-dir=.github | grep -vx './test.html' || true)
+          if [ -n "$hits" ]; then echo "::error::noindex найден в файлах:"; echo "$hits"; exit 1; fi
+          grep -qiE '^\s*Disallow:\s*/\s*$' robots.txt && { echo "::error::robots.txt закрывает сайт"; exit 1; }
+          echo "OK: noindex нет"
