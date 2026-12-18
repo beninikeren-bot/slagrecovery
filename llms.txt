@@ -16,6 +16,7 @@ Testing is done by a third-party laboratory under a programme we prepare for the
 - [Submit material data](https://slagrecovery.com/en/submit-data.html): form to send data on your material
 - [Slag assessment calculator](https://slagrecovery.com/en/slag-assessment.html): how much metal went into the slag and what it is worth, on your own numbers
 - [Equipment procurement agent services in China](https://slagrecovery.com/en/china-procurement.html): sourcing equipment from China for any kind of production, factory check, full cost with delivery (Russian version: https://slagrecovery.com/zakupki-v-kitae.html)
+- [Plant equipment](https://slagrecovery.com/en/equipment.html): equipment of a slag processing plant by area: crushing and screening, magnetic separation, concentrate cleaning, briquetting, packaging, dust suppression, power supply (Russian version: https://slagrecovery.com/oborudovanie.html)
 
 ## Industry questions (English)
 
