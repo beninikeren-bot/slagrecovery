@@ -518,3 +518,10 @@ img{
 
 /* логотип отдельной строкой, меню под ним — одинаково на любом языке и ширине */
 .hbar nav{width:100%;margin-top:6px}
+
+/* язык — в верхнем ряду справа, на одной строке с названием; меню целиком в одну строку */
+.hbar{position:relative}
+.hbar nav .lang{position:absolute;right:0;top:18px;margin:0;padding:0;border:0}
+header.shrunk .hbar nav .lang{top:11px}
+@media(min-width:821px){nav .lang{margin-left:0}}
+@media(min-width:821px){nav{column-gap:10px}}
