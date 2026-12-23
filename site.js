@@ -4,6 +4,24 @@
   var doc = document.documentElement;
   doc.classList.add('js');
 
+  /* ---------- 0. phone: header slides away on scroll, returns at the very top ---------- */
+  (function () {
+    var hdr = document.querySelector('header');
+    var mq = window.matchMedia && window.matchMedia('(max-width: 820px)');
+    if (!hdr || !mq) return;
+    var hidden = false, tick = false;
+    function upd() {
+      tick = false;
+      var y = window.pageYOffset || doc.scrollTop || 0;
+      var want = mq.matches && y > 120 ? true : (y <= 8 || !mq.matches ? false : hidden);
+      if (want !== hidden) { hidden = want; hdr.classList.toggle('hide-up', hidden); }
+    }
+    function req() { if (!tick) { tick = true; requestAnimationFrame(upd); } }
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+    upd();
+  })();
+
   if (reduce) { doc.classList.add('no-motion'); return; }
 
   /* ---------- 1. progress line in header ---------- */

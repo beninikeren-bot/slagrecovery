@@ -39,7 +39,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="../style.css?v=32">
+  <link rel="stylesheet" href="../style.css?v=33">
 <style id="v2-page">.v2-hero>img,.photo-band img,.v2-contact>img,.v3-photo img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;margin:0!important}
 .split figure img{width:100%!important;max-width:none!important;object-fit:cover!important;aspect-ratio:4/5!important}
 .split.wide figure img{aspect-ratio:3/2!important}
@@ -153,6 +153,6 @@ b.big{font-family:var(--cond);font-weight:600;font-size:1.25em;color:var(--mn)}
   </div>
 </footer>
 
-<script src="../site.js?v=21" defer></script>
+<script src="../site.js?v=22" defer></script>
 <div id="lb" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,12,14,.97);align-items:center;justify-content:center;flex-direction:column"><button id="lbx" aria-label="Close" style="position:absolute;right:14px;top:10px;width:48px;height:48px;border:0;background:none;color:#fff;font-size:34px;cursor:pointer">&times;</button><button id="lbp" aria-label="Previous" style="position:absolute;left:8px;top:50%;margin-top:-28px;width:48px;height:56px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:30px;cursor:pointer;border-radius:6px">&#8249;</button><button id="lbn" aria-label="Next" style="position:absolute;right:8px;top:50%;margin-top:-28px;width:48px;height:56px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:30px;cursor:pointer;border-radius:6px">&#8250;</button><img id="lbi" alt="" style="max-width:92vw;max-height:84vh;object-fit:contain;display:block"><div id="lbc" style="color:#d8d8d8;font-size:14px;margin-top:10px;text-align:center"></div></div><script>(function(){var a=[].slice.call(document.querySelectorAll("a[data-lb]")),i=0,L=document.getElementById("lb"),I=document.getElementById("lbi"),C=document.getElementById("lbc"),x0=null;function show(k){i=(k+a.length)%a.length;I.src=a[i].href;I.alt=a[i].dataset.lb;C.textContent=a[i].dataset.lb+"  ("+(i+1)+" of "+a.length+")";L.style.display="flex"}function hide(){L.style.display="none";I.src=""}a.forEach(function(e,k){e.addEventListener("click",function(ev){ev.preventDefault();show(k)})});document.getElementById("lbx").onclick=hide;document.getElementById("lbp").onclick=function(e){e.stopPropagation();show(i-1)};document.getElementById("lbn").onclick=function(e){e.stopPropagation();show(i+1)};L.addEventListener("click",function(e){if(e.target===L)hide()});document.addEventListener("keydown",function(e){if(L.style.display!=="flex")return;if(e.key==="Escape")hide();else if(e.key==="ArrowLeft")show(i-1);else if(e.key==="ArrowRight")show(i+1)});L.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});L.addEventListener("touchend",function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50)show(d<0?i+1:i-1)})})()</script></body>
 </html>

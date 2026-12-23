@@ -525,3 +525,10 @@ img{
 header.shrunk .hbar nav .lang{top:11px}
 @media(min-width:821px){nav .lang{margin-left:0}}
 @media(min-width:821px){nav{column-gap:10px}}
+
+/* телефон: шапка уезжает вверх при прокрутке, возвращается у самого верха страницы */
+@media(max-width:820px){
+  header{transition:transform .3s ease,box-shadow .35s ease,padding .35s ease}
+  header.hide-up{transform:translateY(-100%)}
+}
+@media(prefers-reduced-motion:reduce){header{transition:none!important}}
