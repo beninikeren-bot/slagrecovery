@@ -91,6 +91,65 @@
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css?v=32">
+<style id="v2-page">.v2-hero>img,.photo-band img,.v2-contact>img,.v3-photo img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;margin:0!important}
+.split figure img{width:100%!important;max-width:none!important;object-fit:cover!important;aspect-ratio:4/5!important}
+.split.wide figure img{aspect-ratio:3/2!important}
+.v1-hero .page-head img{width:100%!important;aspect-ratio:3/2!important;object-fit:cover!important}
+@media(max-width:820px){.split figure img{aspect-ratio:3/2!important}}
+
+.ico{color:var(--mn);flex:none;display:block}
+b.big{font-family:var(--cond);font-weight:600;font-size:1.25em;color:var(--mn)}
+.contact-card .contacts{margin:0}
+
+
+.v2-hero{position:relative;min-height:620px;display:flex;align-items:flex-end;color:#fff;padding:0;border:0;overflow:hidden}
+.v2-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v2-hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(28,34,37,.30) 0%,rgba(28,34,37,.55) 40%,rgba(28,34,37,.88) 100%)}
+.v2-hero .wrap{position:relative;z-index:2;padding-top:200px;padding-bottom:64px;width:100%}
+.v2-hero h1{color:#fff;max-width:17ch}
+.v2-hero .lead{color:#E6E9EA}
+.v2-hero .btn{margin-top:10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split.rev>figure{order:2}
+.split figure{margin:0}
+.split figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;display:block}
+.split.wide figure img{aspect-ratio:3/2}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:flex;gap:14px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+.plist li .ico{margin-top:1px}
+.nlist{list-style:none;margin:0;padding:0;counter-reset:s}
+.nlist li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+.nlist li:before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:13px;color:var(--mn);padding-top:2px}
+.photo-band{position:relative;height:420px;overflow:hidden;border-bottom:0;padding:0}
+.photo-band img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-band .pay{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);width:min(1024px,calc(100% - 56px));background:rgba(237,234,228,.96);padding:28px 32px;border-radius:2px;display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:center}
+.photo-band .pay h2{margin:0}
+.photo-band .pay p{margin:0;font-size:18px}
+.v2-contact{position:relative;padding:0;border:0;overflow:hidden}
+.v2-contact>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v2-contact:before{content:"";position:absolute;inset:0;z-index:1;background:rgba(28,34,37,.55)}
+.v2-contact .wrap{position:relative;z-index:2;padding-top:110px;padding-bottom:110px}
+.v2-contact .card{background:var(--paper);max-width:520px;padding:34px 36px;border-radius:2px}
+.v2-contact .btn{margin-top:16px}
+@media(max-width:820px){
+ .v2-hero{min-height:560px}
+ .v2-hero .wrap{padding-top:160px;padding-bottom:40px}
+ .split,.split.rev{grid-template-columns:1fr;gap:26px}
+ .split.rev>figure{order:0}
+ .split figure img{aspect-ratio:3/2}
+ .photo-band{height:auto}
+ .photo-band img{height:240px}
+ .photo-band .pay{position:static;transform:none;width:auto;grid-template-columns:1fr;gap:12px;margin:0;padding:26px 22px;background:var(--paper-2)}
+ .v2-contact .wrap{padding-top:70px;padding-bottom:70px}
+ .v2-contact .card{padding:26px 22px}
+}
+/* обёртка .mask из site.js */
+.v2-hero>.mask,.v2-contact>.mask{position:absolute!important;inset:0;width:100%!important;max-width:none!important;height:100%!important;margin:0!important;border-radius:0}
+.photo-band>.mask{position:absolute!important;inset:0;width:100%!important;max-width:none!important;height:100%!important;margin:0!important;border-radius:0}
+.split figure .mask{width:100%!important;max-width:none!important;margin:0!important}
+.v2-hero .mask img,.v2-contact .mask img,.photo-band .mask img{position:static;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;margin:0!important}
+@media(max-width:820px){.photo-band>.mask{position:relative!important;inset:auto;height:240px!important}}
+</style>
 </head>
 <body>
 
@@ -111,28 +170,26 @@
   </div>
 </header>
 
-<section class="hero">
+<section class="v2-hero">
+  <img src="img/oborudovanie/hero.jpg" alt="" width="1600" height="900">
   <div class="wrap">
-    <span class="eyebrow">LLC R. Keren · Батуми, Грузия</span>
-    <h1>Отвал стоит денег каждый год.<br>Вопрос — что в нём лежит.</h1>
-    <p class="lead" style="margin-top:22px">Площади, содержание, ужесточающиеся требования — счёт выставляется независимо от того, занимаетесь вы отвалом или нет. А что в нём на самом деле, обычно не знает никто: заводские протоколы описывают сплав и свежий шлак, а не тело отвала.</p>
-    <p class="en">Every project starts with data, not assumptions.</p>
-
-    <div class="hero-wide" style="margin-top:38px">
-    </div>
-
-    <div class="riskline" style="margin-top:38px">
+    <span class="eyebrow" style="color:#E6E9EA">LLC R. Keren · Батуми, Грузия</span>
+    <h1 style="max-width:20ch">Отвал стоит денег каждый год.<br>Вопрос — что в нём лежит.</h1>
+    <p class="lead" style="margin-top:22px;max-width:60ch">Площади, содержание, ужесточающиеся требования — счёт выставляется независимо от того, занимаетесь вы отвалом или нет. А что в нём на самом деле, обычно не знает никто: заводские протоколы описывают сплав и свежий шлак, а не тело отвала.</p>
+    <p class="en" style="color:#C9CFD1">Every project starts with data, not assumptions.</p>
+    <p style="margin-top:26px"><a class="btn solid" style="min-width:340px;max-width:100%;text-align:center;font-size:21px;padding:17px 30px" href="ocenka-otvala.html">Оцените свой отвал</a></p>
+  </div>
+</section>
+<section style="padding:34px 0 8px">
+  <div class="wrap">
+    <div class="riskline">
       <div><span class="n">01</span><p>Материал не обязан покидать вашу площадку.</p></div>
       <div><span class="n">02</span><p>После каждого этапа решение принимаете вы.</p></div>
       <div><span class="n">03</span><p>Если смысла нет — мы скажем об этом прямо и остановимся.</p></div>
     </div>
-
-    <p style="margin-top:34px">
-      <a class="btn solid" style="min-width:340px;max-width:100%;text-align:center;font-size:21px;padding:17px 30px" href="ocenka-otvala.html">Оцените свой отвал</a>
-    </p>
   </div>
 </section>
-<div class="band"><img src="img/slag-title.jpg?v=2" alt="Оценка потенциала шлакового отвала" width="1440" height="784" style="max-width:1440px" loading="lazy" decoding="async"></div>
+<div class="band"><img src="img/slag-title-ru.jpg?v=1" alt="Оценка потенциала шлакового отвала" width="1440" height="784" style="max-width:1440px" loading="lazy" decoding="async"></div>
 
 <section style="padding:30px 0;background:var(--paper-2)">
   <div class="wrap">
@@ -177,24 +234,19 @@
     </div>
   </div>
 </section>
-
-
-
 <section>
-  <div class="wrap cols">
+  <div class="wrap split rev">
+    <figure><img src="img/hero-slag-2.jpg" alt="Кусок шлака" width="895" height="559" loading="lazy"></figure>
     <div>
       <span class="eyebrow">Почему это вообще имеет смысл</span>
       <h2>Часть металла уходит вместе со шлаком</h2>
-      <figure class="fig" style="margin-top:22px">
-        <img src="img/v2-metal.jpg?v=8" alt="Металлическая фаза в теле материала" width="1012" height="490" style="max-width:840px">
-      </figure>
-    </div>
-    <div>
       <p>При выпуске и разливке часть металла уходит вместе со шлаком. Это происходит на любом производстве, и всё это годами копилось в вашем отвале.</p>
       <p>Сколько именно — показывает анализ, а не предположение. Заводской протокол на сплав этого не покажет: он описывает то, что производилось, а не то, что лежит в отвале.</p>
     </div>
   </div>
 </section>
+<section class="photo-band"><img src="img/oborudovanie/plant-view-open-1.jpg" alt="Вид на завод по переработке" width="1192" height="700" loading="lazy"></section>
+n>
 <figure class="fig" style="margin:34px auto"><img src="img/d-core.jpg?v=7" alt="Металлическая фаза внутри материала" width="1348" height="804" style="max-width:1456px"></figure>
 
 
