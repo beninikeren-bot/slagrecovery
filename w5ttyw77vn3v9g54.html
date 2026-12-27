@@ -1,0 +1,131 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Отчёты бригад в таблицу: образец</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--ink:#111827;--mut:#5b6475;--line:#e3e6ee;--bg:#f4f6fb;--ac:#3346d3;--ok:#0b7a5a;--okbg:#e4f5ef;--q:#6d28d9;--qbg:#f1eafd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}h1{font-size:24px;margin:4px 0 6px;letter-spacing:-.02em}h2{font-size:17px;margin:22px 0 8px}
+.sub{color:var(--mut);margin:0 0 10px}.mark{font-size:18px;font-weight:700;color:var(--ink);margin:0 0 8px}.note{font-size:13px;color:var(--mut);border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
+select,input,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:10px;background:#fff;color:inherit}
+input{width:100%;margin:8px 0}button{background:var(--ac);color:#fff;border:0;font-weight:600;cursor:pointer}
+button.alt{background:#fff;color:var(--ac);border:1px solid var(--ac);padding:6px 10px;font-size:14px;margin:6px 6px 0 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:3px 9px;margin-top:6px;background:#eceef3;color:var(--mut)}
+.ok{background:var(--okbg);color:var(--ok)}.ask{background:var(--qbg);color:var(--q)}
+.bot{background:var(--qbg);border-radius:12px;padding:8px 10px;margin-top:8px}.who{font-size:13px;color:var(--mut)}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tot b{display:block;font-size:26px}
+.n{font-size:22px;font-weight:700;float:right;margin-left:8px;text-align:right}s{color:var(--mut);font-weight:400;font-size:16px;margin-right:6px}
+.src{font-size:13px;color:var(--mut);margin-top:4px}
+</style>
+<main>
+<h1>Отчёт из чата сразу в таблицу</h1>
+<p class="mark">Образец на придуманных данных</p>
+<p class="sub">Напишите как бригадир, с ошибками. Если есть сомнение, бот не считает, а переспрашивает.</p>
+<p class="note">К Telegram не подключён, работает без ИИ, по правилам. Объекты образца: Садовая, Лесная, Парковая.</p>
+<form class="card" id="f"><select id="who"><option>Бригада 1</option><option>Бригада 2</option><option>Бригада 3</option></select>
+<input id="t" placeholder="напр.: садовая штукатурка 35м2 нас 3" autocomplete="off"><button>Отправить</button></form><div id="reply" aria-live="polite"></div>
+<h2>Итог по объектам <span id="per" class="who"></span></h2><div class="tot" id="tot"></div>
+<h2>Бот переспрашивает</h2><div id="asks"></div>
+<h2>Таблица: под каждой цифрой её сообщение</h2><div id="rows"></div>
+<h2>Все сообщения, новые сверху</h2><div id="feed"></div>
+</main>
+<script>
+/*CORE*/
+const NOW=typeof TEST_NOW==='undefined'?new Date():TEST_NOW,day=n=>{const x=new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate()-n);return String(x.getDate()).padStart(2,'0')+'.'+String(x.getMonth()+1).padStart(2,'0')},TODAY=day(0),WEEK=[0,1,2,3,4,5,6,7].map(day);
+const MON='января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ');
+const OBJ={'Садовая':'садовая садовой садовую садовом','Лесная':'лесная лесной лесную лесном','Парковая':'парковая парковой парковую парковом'};
+const DAT={'Садовая':'Садовой','Лесная':'Лесной','Парковая':'Парковой'};
+const WORK={'штукатурка':'штукатурка штукатурку штукатурки штукатурке штукатурили отштукатурили оштукатурили','стяжка':'стяжка стяжку стяжки стяжке стяшка стяшку','плитка':'плитка плитку плитки плитке плитку уложили_плитку','шпаклёвка':'шпаклевка шпаклевку шпаклевки шпатлевка шпатлевку','покраска':'покраска покраску покраски покрасили'};
+const OK_WORDS=new Set('привет здравствуйте добрый день вечер утро отчет на по объект объекте объекту улице ул в за и сделали сделано выполнили выполнено уложили залили доделали закончили положили готово работали было нас людей человека человек чел рабочих бригада сегодня вчера позавчера декабря мы примерно приблизительно около где то почти порядка'.split(' '));
+const FIX=/(исправ|поправ|ошиб|вернее|точнее|не\s*\d+(?:[.,]\d+)?\s*(?:м2|м²|квадрат[а-я]*|кв\.?\s?м?)?\s*,?\s*а\s*\d)/;
+const APPROX=/(примерно|приблизительно|около|где\s?-?то|почти|порядка|прим\.|~|≈|\bдо\s+\d|\d\s*[-–—]\s*\d+\s*(?:м2|м²|кв))/;
+const UNIT='(?:м2|м²|м\\^2|кв\\.?\\s?метр[а-я]*|квадрат[а-я]*|квм|кв\\.?\\s?м\\.?|м\\.?\\s?кв\\.?|кв\\.?)(?![а-я])';
+function dist(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]}
+function find(word,dict){for(const [k,v] of Object.entries(dict))for(const f of v.split(' '))if(word===f||(f.length>=7&&word.length>=6&&dist(word,f)<=1))return k;return null}
+function parse(text){
+ let t=' '+text.toLowerCase().replace(/ё/g,'е')+' ';
+ const r={fix:FIX.test(t),approx:APPROX.test(t),question:t.includes('?'),vols:[],people:null,date:null,objs:[],works:[],unknown:[],extra:[],old:null,bare:[]};
+ let m=t.match(/(?:^|\s)не\s*(\d+(?:[.,]\d+)?)\s*(?:м2|м²|квадрат[а-я]*|кв\.?\s?м?)?\s*,?\s*а\s*(\d+(?:[.,]\d+)?)/);
+ const num=s=>parseFloat(s.replace(',','.'));
+ if(m){r.old=num(m[1]);r.vols.push(num(m[2]));t=t.replace(m[0],' ')}
+ t=t.replace(new RegExp('(\\d+(?:[.,]\\d+)?)\\s*'+UNIT,'g'),(_,n)=>{r.vols.push(num(n));return ' '});
+ r.nd=(t.match(/(?<![\d.,])\d{1,2}\.(0[1-9]|1[0-2])(?!\d)/g)||[]).length;
+ t=t.replace(/(?<![\d.,])(\d{1,2})\.(0[1-9]|1[0-2])(?:\.\d{2,4})?(?![\d])/g,(_,d,mm)=>{r.date=d.padStart(2,'0')+'.'+mm;return ' '});
+ t=t.replace(new RegExp('(\\d{1,2})\\s+('+MON.join('|')+')','g'),(_,d,m)=>{r.date=d.padStart(2,'0')+'.'+String(MON.indexOf(m)+1).padStart(2,'0');return ' '});
+ const rel=[/позавчера/.test(t)&&day(2),/(?<!поза)вчера/.test(t)&&day(1),/сегодня/.test(t)&&TODAY].filter(Boolean);
+ r.manyDates=rel.length+(r.date?1:0)>1;if(!r.date&&rel.length)r.date=rel[0];
+ const ppl=[[/(\d+)\s*(?:человека|человек|чел\.?|рабочих)/,1],[/(?:людей|нас было|нас)\s*[:\-]?\s*(\d+)/,1],[/вдвоем/,0,2],[/втроем/,0,3],[/вчетвером/,0,4],[/впятером/,0,5]];
+ for(const [re,g,n] of ppl){const x=t.match(re);if(x){r.people=g?+x[1]:n;t=t.replace(x[0],' ');break}}
+ r.bare=(t.match(/\d+(?:[.,]\d+)?/g)||[]).map(num);
+ for(const w of t.match(/[а-яa-z]+/g)||[]){const o=find(w,OBJ),k=find(w,WORK);
+  if(o){if(!r.objs.includes(o))r.objs.push(o)}else if(k){if(!r.works.includes(k))r.works.push(k)}
+  else if(!OK_WORDS.has(w)&&!(r.fix&&/^(ой|не|а|там|исправ.*|поправ.*|ошиб.*|вернее|точнее)$/.test(w)))r.unknown.push(w)}
+ return r}
+const fmt=v=>String(v).replace('.',',');
+function newState(){return{rows:[],asks:[],feed:[],seen:new Set(),id:0}}
+function say(S,msg,status,cls){msg.status=status;msg.cls=cls}
+function ask(S,msg,q,rec,buttons){S.asks.push({id:++S.id,who:msg.who,msg,q:msg.who+', '+q,rec,buttons:buttons||[]});say(S,msg,'переспросить, в итог не вошло','ask')}
+const sameKey=(a,b)=>a.date===b.date&&a.obj===b.obj&&a.work===b.work;
+function commit(S,msg,rec){
+ const same=S.rows.find(x=>x.who===msg.who&&sameKey(x,rec));
+ if(!same){S.rows.push({who:msg.who,...rec,src:[msg.text],old:[]});return say(S,msg,S.rows.some(x=>x.who===msg.who&&x.obj===rec.obj&&x.work===rec.work&&x.date!==rec.date)?'в таблицу: новая дата, считаем':'в таблицу','ok')}
+ if(same.vol===rec.vol)return repeat(S,msg,rec,'та же работа, дата и цифра');
+ ask(S,msg,'за '+rec.date+' уже есть '+rec.work+' '+fmt(same.vol)+' м² ('+rec.obj+'). Новые '+fmt(rec.vol)+' м²: заменить или добавить?',rec,['Заменить','Добавить'])}
+function repeat(S,msg,rec,why){ask(S,msg,'похоже на повтор ('+why+'): '+fmt(rec.vol)+' м², '+rec.obj+'. Пока не считаю. Это была ещё одна такая же работа?',rec,['Да, засчитать','Это повтор']);say(S,msg,'похоже на повтор: '+why+', пока не считаю','ask')}
+function replace(S,msg,row,vol){row.old.push(row.vol);row.vol=vol;row.src.push(msg.text);say(S,msg,'поправка: было '+fmt(row.old.at(-1))+', стало '+fmt(vol)+' м²','ok')}
+function receive(S,who,text){
+ const msg={who,text};S.feed.unshift(msg);
+ const p=parse(text),key=who+'|'+text.trim().toLowerCase().replace(/\s+/g,' ');
+ const again=(p.objs.length||p.works.length)&&S.seen.has(key);S.seen.add(key);
+ if(again){const x=S.rows.find(x=>x.who===who&&x.src.includes(text));
+  if(x){const v=p.vols[p.vols.length-1];return repeat(S,msg,{date:x.date,obj:x.obj,work:x.work,vol:v,people:x.people},'тот же текст и та же дата')}
+  return say(S,msg,'то же сообщение ещё раз, вопрос уже задан','')}
+ const vol=p.vols[0],obj=p.objs[0],work=p.works[0];
+ if(p.manyDates||p.nd>1)return ask(S,msg,'здесь два дня. Пришлите отдельно за каждый: дата, объект, работа, м².');
+ if(p.date){if(!WEEK.includes(p.date))return ask(S,msg,'дата '+p.date+' — будущая или старше недели, не считаю. Проверьте дату и пришлите ещё раз.')}
+ if(p.question)return ask(S,msg,'это вопрос или отчёт? Отчёт пришлите без вопроса: объект, работа, сколько м².');
+ if(p.vols.length>1||p.objs.length>1||p.works.length>1)return ask(S,msg,'в сообщении несколько цифр, объектов или работ. Пришлите по одной работе в сообщении.');
+ if(p.approx)return ask(S,msg,'нужна точная цифра. Сколько квадратов'+(work?' ('+work+(obj?', '+obj:'')+')':'')+'? Напишите числом, например: 38 м2.',{date:p.date||TODAY,obj,work,vol:null,people:p.people,doubt:p.unknown});
+ if(p.bare.length&&!obj&&!work)return ask(S,msg,'на каком объекте и какая работа? И '+p.bare.map(fmt).join(', ')+' — это м²? Напишите, например: садовая штукатурка 40 м2.');
+ if(p.bare.length)return ask(S,msg,'что означает «'+p.bare.map(fmt).join(', ')+'»? Если это объём, напишите с единицей, например: 38 м2.',{date:p.date||TODAY,obj,work,vol:null,people:p.people,doubt:p.unknown});
+ if(p.fix){
+  if(vol==null||p.unknown.length)return ask(S,msg,'что исправить? Напишите: объект, работа, верный объём в м².');
+  const c=S.rows.filter(x=>x.who===who&&(!p.date||x.date===p.date)&&(!obj||x.obj===obj)&&(!work||x.work===work)&&(p.old==null||x.vol===p.old));
+  if(c.length===1)return replace(S,msg,c[0],vol);
+  return ask(S,msg,c.length?'какой отчёт исправить? Напишите объект, работу и дату.':'не нахожу отчёт, который надо исправить. Напишите объект, работу и дату.')}
+ if(!obj&&!work&&vol!=null&&!p.unknown.length){
+  const w=S.asks.filter(a=>a.who===who&&a.rec&&a.rec.vol==null&&a.rec.obj&&a.rec.work);
+  if(w.length===1){S.asks=S.asks.filter(a=>a!==w[0]);if(w[0].rec.doubt?.length)return ask(S,{who,text:w[0].msg.text+' → '+text,feedRef:msg},'раньше было «'+w[0].rec.doubt.join(' ')+'». Это выполненный объём? Засчитать '+w[0].rec.work+' '+fmt(vol)+' м², '+w[0].rec.obj+'?',{...w[0].rec,vol},['Да, засчитать','Нет']),say(S,msg,'переспросить, в итог не вошло','ask');return commit(S,{...msg,text:w[0].msg.text+' → '+text,feedRef:msg},{...w[0].rec,vol}),say(S,msg,S.asks.some(a=>a.msg.feedRef===msg)?'переспросить, в итог не вошло':'ответ на вопрос, в таблицу',S.asks.some(a=>a.msg.feedRef===msg)?'ask':'ok')}}
+ const rec={date:p.date||TODAY,obj,work,vol:vol??null,people:p.people,doubt:p.unknown};
+ const miss=[!obj&&'на каком объекте',!work&&'какая работа',vol==null&&'сколько м²'].filter(Boolean);
+ if(vol==null&&obj&&work)return ask(S,msg,'по '+DAT[obj]+' за '+rec.date+' нет объёма. Сколько м²?',rec);
+ if(miss.length)return ask(S,msg,miss.join(', ')+'? '+(vol==null&&obj&&work?'Напишите числом, например: 38 м2.':'Пришлите одним сообщением: объект, работа, м².'),rec);
+ if(p.unknown.length)return ask(S,msg,'не уверен, что это выполненный объём (слова «'+p.unknown.join(' ')+'»). Засчитать '+work+' '+fmt(vol)+' м², '+obj+'?',rec,['Да, засчитать','Нет']);
+ commit(S,msg,rec)}
+function press(S,id,b){const a=S.asks.find(x=>x.id===id);if(!a)return;S.asks=S.asks.filter(x=>x!==a);const m=a.msg,r=a.rec,row=S.rows.find(x=>x.who===a.who&&sameKey(x,r));
+ if(b==='Нет'||b==='Это повтор')say(S,m,b==='Нет'?'не засчитано':'повтор, не посчитан','');
+ else if(b==='Заменить')replace(S,m,row,r.vol);
+ else if(b==='Добавить'||(b==='Да, засчитать'&&row)){row.vol=Math.round((row.vol+r.vol)*100)/100;row.src.push(m.text);say(S,m,'добавлено','ok')}
+ else commit(S,m,r)}
+function parts(S,k){const a=S.rows.filter(x=>x.obj+', '+x.work===k).map(x=>x.vol);return a.length>1?' = '+a.map(fmt).join(' + '):''}
+function totals(S){const o={};for(const x of S.rows){const k=x.obj+', '+x.work;o[k]=Math.round(((o[k]||0)+x.vol)*100)/100}return o}
+const DEMO=[['Бригада 1',day(1)+' садовая штукатурка 42м2 нас 3'],['Бригада 2',day(1)+' Лесная стяшка 60 квадратов, 4 чел'],['Бригада 3','плитка парковая 18,5 м² вдвоем'],['Бригада 1',day(1)+' садовая штукатурка 42м2 нас 3'],['Бригада 1',day(0)+' садовая штукатурка 38м2 нас 3'],['Бригада 2','стяжка на лесной, 4 чел'],['Бригада 3','ой не 18,5 а 16,5'],['Бригада 1','сделали 40'],['Бригада 3','на парковой плитка где то 7 квадратов'],['Бригада 3','привезли плитку на парковую 30 м2']];
+/*END*/
+if(typeof document!=='undefined'){
+const S=newState(),$=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let last=null;
+const askCard=a=>`<div class="card"><div class="who">на «${e(a.msg.text)}»</div><div class="bot">${e(a.q)}</div>${a.buttons.map(b=>`<button class="alt" data-id="${a.id}" data-b="${b}">${b}</button>`).join('')}</div>`;
+function draw(){
+ const la=last&&S.asks.find(a=>a.msg===last||a.msg.feedRef===last);
+ $('reply').innerHTML=!last?'':la?askCard(la):`<div class="card"><div class="who">на «${e(last.text)}»</div><span class="tag ${last.cls}">${e(last.status)}</span></div>`;
+ $('tot').innerHTML=Object.entries(totals(S)).map(([k,v])=>`<div class="card"><b>${fmt(v)} м²</b>${e(k)}<div class="who">${parts(S,k)?fmt(v)+parts(S,k):''}</div></div>`).join('')||'<div class="card">пока пусто</div>';
+ const ds=[...new Set(S.rows.map(x=>x.date))];$('per').textContent=ds.length?'за '+ds.join(' и '):'';
+ $('asks').innerHTML=S.asks.slice().reverse().map(askCard).join('')||'<div class="card">вопросов нет</div>';
+ $('rows').innerHTML=S.rows.map(x=>`<div class="card"><span class="n">${x.old.length?'<s>'+fmt(x.old.at(-1))+'</s>':''}${fmt(x.vol)} м²</span><b>${e(x.obj)}</b>, ${x.work}<div class="who">${x.date} · ${x.who}${x.people?' · людей '+x.people:''}</div>${x.src.map(s=>`<div class="src">«${e(s)}»</div>`).join('')}</div>`).join('');
+ $('feed').innerHTML=S.feed.map(m=>`<div class="card"><div class="who">${m.who}</div>${e(m.text)}<br><span class="tag ${m.cls}">${e(m.status)}</span></div>`).join('')}
+DEMO.forEach(d=>receive(S,...d));draw();
+$('f').onsubmit=ev=>{ev.preventDefault();const t=$('t').value.trim();if(t){receive(S,$('who').value,t);last=S.feed[0];$('t').value='';draw()}};
+$('reply').onclick=$('asks').onclick=ev=>{const d=ev.target.dataset;if(d.id){press(S,+d.id,d.b);draw()}};
+}
+</script></html>
