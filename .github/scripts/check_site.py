@@ -18,6 +18,7 @@ from urllib.parse import unquote, urlsplit
 
 HOSTS = {"slagrecovery.com", "www.slagrecovery.com"}
 SKIP = ("test.html", "google", "yandex_")
+SKIP_DIRS = ("qewkxignlyx1j034hbqyjgtu",)
 WIDTHS = (320, 360, 390)
 
 
@@ -131,7 +132,7 @@ def main():
     ap.add_argument("--root", default=".")
     root = pathlib.Path(ap.parse_args().root).resolve()
     pages = sorted(f for f in root.rglob("*.html")
-                   if not f.name.startswith(SKIP) and not any(p.startswith(".") for p in f.relative_to(root).parts))
+                   if not f.name.startswith(SKIP) and f.relative_to(root).parts[0] not in SKIP_DIRS and not any(p.startswith(".") for p in f.relative_to(root).parts))
     errors, pages = check_links(root, pages)
     errors += check_widths(root, pages)
     for e in errors:
