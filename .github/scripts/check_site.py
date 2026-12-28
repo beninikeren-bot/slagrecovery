@@ -18,7 +18,7 @@ from urllib.parse import unquote, urlsplit
 
 HOSTS = {"slagrecovery.com", "www.slagrecovery.com"}
 SKIP = ("test.html", "google", "yandex_")
-SKIP_DIRS = ("qewkxignlyx1j034hbqyjgtu",)
+SKIP_DIRS = ("qewkxignlyx1j034hbqyjgtu", "developer-demo")
 WIDTHS = (320, 360, 390)
 
 
