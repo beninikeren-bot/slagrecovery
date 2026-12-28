@@ -549,14 +549,14 @@ document.addEventListener('DOMContentLoaded',()=>{for(const s of document.styleS
 <a class="logo" href="#glavnaya">Your Company</a>
 <p class="sample">Sample site. All fictional; images illustrative.</p>
 <nav aria-label="Sections"><a href="#glavnaya">Communities</a><a href="#katalog">Residences</a><a href="#kabinet" aria-label="Sales team portal"><i>Sales&nbsp;</i>Portal</a></nav>
-<button class="tel" data-go="kontakty" aria-label="Sales office phone"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.8h3l1.5 4-2 1.4a10 10 0 0 0 5.300 5.300l1.400-2 4 1.500v3c0 .8-.7 1.500-1.500 1.400A14 14 0 0 1 2.600 4.300C2.500 3.500 3.200 2.800 4 2.800z"/></svg><span>+7&nbsp;XXX&nbsp;XXX-XX-XX</span></button>
+<button class="tel" data-go="kontakty" aria-label="Sales office phone"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.8h3l1.5 4-2 1.4a10 10 0 0 0 5.300 5.300l1.400-2 4 1.500v3c0 .8-.7 1.500-1.500 1.400A14 14 0 0 1 2.600 4.300C2.500 3.500 3.200 2.800 4 2.800z"/></svg><span>(XXX)&nbsp;XXX-XXXX</span></button>
 <span class="lang notranslate" translate="no"><a href="#glavnaya" data-self aria-current="true" lang="en"><b>EN</b></a><a href="ru/" data-to="ru/" lang="ru" hreflang="ru"><b>RU</b></a></span>
 </div></header>
 <main id="app" tabindex="-1" style="outline:0"></main>
 <a id="pill" href="#izbrannoe" hidden></a>
 <footer>
 <p class="logo">Your Company</p>
-<div class="stackg" id="kontakty"><h2>Sales Office</h2><dl><dt>Phone</dt><dd>+7&nbsp;XXX&nbsp;XXX-XX-XX</dd><dt>Office</dt><dd>Street address, city</dd><dt>Hours</dt><dd>Days and times</dd></dl><p>Your sales office contact details go here.</p></div>
+<div class="stackg" id="kontakty"><h2>Sales Office</h2><dl><dt>Phone</dt><dd>(XXX)&nbsp;XXX-XXXX</dd><dt>Office</dt><dd>Street address, city</dd><dt>Hours</dt><dd>Days and times</dd></dl><p>Your sales office contact details go here.</p></div>
 <div class="stackg"><p>A sample website for several residential communities. Communities and prices are fictional, images are for illustration only, and nothing here is an offer to sell.</p>
 <p>In this sample, changes made in the sales portal are visible only to you; on a live site everyone would see them. Inquiries are not sent anywhere and no personal data is collected.</p>
 <button id="reset" type="button">Reset my changes</button></div>
@@ -940,7 +940,7 @@ const cost=f=>f.status==='sold'?'Sold':rub(f.price);
 const zkCard=(z,i)=>{const s=sum(z);return `<a class="zk" href="#zhk-${z.id}"><figure>${pic(z.card||photo(z),z.name+' community',i?'(max-width:760px) 100vw, 50vw':'100vw')}</figure><div><div><h3>${esc(z.name)}</h3><p class="soft">${esc(z.short||z.where)}</p></div><div><p class="num">${from(z)}</p><p class="soft">${s.n?free(s.n)+', ':''}${(z.due[0]==='Q'?'due '+z.due:z.due.toLowerCase())}</p></div></div></a>`};
 const flCard=(f,in1)=>`${in1?'':'<div class="flw">'}<a class="fl" href="#kv-${f.id}">${stg(f.z,f.t)}<div class="tx"><p class="num pr">${cost(f)}</p><p>${GEN[f.t]}, ${m1(f.a)} m²</p><p class="soft">${esc(f.z.name)}, floor ${f.f}</p>${f.status==='free'?'':`<p>${f.status==='sold'?'':stat(f)}</p>`}</div></a>${favB(f)}${in1?'':'</div>'}`;
 const soon=z=>z.due==='Completed'||z.fresh?'':'Shown as it will look when completed; now under construction';
-const TEL='+7\u00a0XXX\u00a0XXX-XX-XX';
+const TEL='(XXX)\u00a0XXX-XXXX';
 const done=z=>z.due==='Completed';
 const lead=(id,what,h='Schedule a tour')=>`<section class="sec dusk" id="zayavka"><div class="two"><div class="stackg"><h2>${h}</h2><p class="lead">${what}</p></div>
 <form data-lead novalidate autocomplete="off"><label for="l-name">Name<input class="inp" id="l-name"></label><label for="l-tel">Phone<input class="inp" id="l-tel" inputmode="tel"></label>${leadX}${agree}<p id="l-err" role="alert" hidden></p><div><button class="btn inv wide">Send inquiry</button></div><p class="soft" style="font-size:15px">In this sample the inquiry is not sent anywhere. On a live site it goes to your email, Telegram, or CRM.</p><p>Or call: ${TEL}</p></form></div></section>`;
@@ -968,8 +968,8 @@ const winT=f=>WIN[f.z.kind][f.t];
 const incl=z=>{const d=dop(z);return `<div class="inc"><div><h4>Included in the price</h4><ul class="yes">${d.yes.map(t=>`<li>${t}</li>`).join('')}</ul></div><div><h4>Sold separately</h4><ul class="no">${d.no.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>`};
 const fold=(t,b,open)=>`<details class="fold"${open?' open':''}><summary>${t}</summary><div>${b}</div></details>`;
 const steps=z=>{const l=done(z)?[['Reserve','The residence is taken off the market for 5 days and the price is locked.'],['Tour','Tour the actual residence you’d be buying.'],['Contract','Sign the purchase agreement.'],['Payment','Pay with cash or a mortgage.'],['Keys','Sign the handover certificate and get your keys.']]
- :[['Reserve','The residence is taken off the market for 5 days and the price is locked.'],['Contract','Sign a pre-construction purchase agreement, registered with Rosreestr, the state property registry.'],['Funds held in escrow','After registration, your funds or mortgage go into a dedicated bank account. The builder receives them only when the building is completed.'],['Building completed','You get a letter saying your residence is ready for handover.'],['Keys','Inspect the residence, sign the handover certificate and get your keys.']];
- return `<ol class="steps">${l.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol><p class="soft small">Ask the sales office about installment plans, the family mortgage program, and maternity capital.</p>`};
+ :[['Reserve','The residence is taken off the market for 5 days and the price is locked.'],['Contract','Sign a pre-construction purchase agreement.'],['Funds held in escrow','After signing, your funds or mortgage go into a dedicated bank account. The builder receives them only when the building is completed.'],['Building completed','You get a letter saying your residence is ready for handover.'],['Keys','Inspect the residence, sign the handover certificate and get your keys.']];
+ return `<ol class="steps">${l.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol><p class="soft small">Ask the sales office about installment plans and first-time buyer programs.</p>`};
 const docs=z=>`<ul class="near docs">${[['Building listing on the state new-construction portal','your link'],['Project disclosure statement','your link'],['Building permit','your number and date'],done(z)?['Certificate of occupancy','your number and date']:['Escrow bank','your bank']].map(r=>`<li><span>${r[0]}</span><i>${r[1]}</i></li>`).join('')}</ul><p class="soft small">This sample has no documents; it only shows where they would go.</p>`;
 const extra=z=>{const d=dop(z);return `<ul class="near">${[d.park,d.store].map(r=>`<li><span>${r[0]}<small>${r[1]}</small></span><span class="r">${r===d.store?'from ':''}${rub(r[2])}<small>${r[3]} of ${r[4]} available</small></span></li>`).join('')}</ul>`};
 const buy=z=>`<section class="sec mist" id="pokupka"><h2>Pricing and Buying</h2><div class="two buy">${dop(z)?`<div class="cena"><figure>${pic(done(z)?inside(z)[1]:z.own||z.blizko||houseP(z),z.name+' community','(max-width:1000px) 100vw, 50vw')}</figure><div class="lift"><h3>${dop(z).fin}</h3>${incl(z)}</div></div>`:'<p class="lead">Finish details to be confirmed.</p>'}<div>${fold('How to buy',steps(z),innerWidth>760*K)}${dop(z)?fold('Parking and storage',extra(z)):''}${fold('Building documents',docs(z))}</div></div></section>`;
@@ -1002,7 +1002,7 @@ const share=async b=>{const s=b.querySelector('span'),url=location.href,say=t=>{
 
 const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const leadX=`<div class="when"><label for="l-day">Preferred day<input class="inp" id="l-day" type="date" min="${today()}"></label><label for="l-time">Preferred time<select class="inp" id="l-time"><option value="">Any</option><option>10 AM – 1 PM</option><option>1 – 4 PM</option><option>4 – 7 PM</option></select></label></div>`;
-const agree=`<div><label class="ck" for="l-ok"><input type="checkbox" id="l-ok"><span>I consent to the processing of my personal data</span></label>${fold('Consent and privacy policy','<p>Your two documents go here: the consent text and your privacy policy.</p>')}</div>`;
+const agree=`<div><label class="ck" for="l-ok"><input type="checkbox" id="l-ok"><span>I agree to the privacy policy</span></label>${fold('Privacy policy','<p>Your privacy policy goes here.</p>')}</div>`;
 const dayT=v=>v?new Date(v+'T12:00').toLocaleDateString('en-US',{day:'numeric',month:'long'}):'';
 
 
@@ -1208,7 +1208,7 @@ document.addEventListener('submit',e=>{
   sel=id;put({price:v});quick();document.querySelectorAll('.zk').forEach((a,n)=>a.querySelector('.num').textContent=from(zks()[n]));
   m.innerHTML=`<b>Done: ${rub(v)}.</b> The new price is live <a href="#katalog" data-cat="${id}">in the listings</a> and <a href="#kv-${id}">on the residence page</a>`;void m.offsetWidth;m.classList.add('flash');return}
  if(e.target.dataset.lead!==undefined){const n=$('#l-name').value.trim(),q=$('#l-tel').value.replace(/\D/g,'');if(!n||q.length<10||q.length>15){const m=$('#l-err');m.hidden=false;m.textContent=!n?'Please enter your name.':'Check the phone number: at least 10 digits are required.';$(!n?'#l-name':'#l-tel').focus();return}
- const ld=$('#l-day'),dv=ld.value,bad=ld.validity.badInput||dv&&dv<today()?ld:!$('#l-ok').checked?$('#l-ok'):0;if(bad){const m=$('#l-err');m.hidden=false;m.textContent=bad===ld?'Choose today or a later date.':'Please check the consent box; we can’t accept the inquiry without it.';bad.focus();return}
+ const ld=$('#l-day'),dv=ld.value,bad=ld.validity.badInput||dv&&dv<today()?ld:!$('#l-ok').checked?$('#l-ok'):0;if(bad){const m=$('#l-err');m.hidden=false;m.textContent=bad===ld?'Choose today or a later date.':'Please agree to the privacy policy; we can’t accept the inquiry without it.';bad.focus();return}
  const wish=[dayT(dv),$('#l-time').value].filter(Boolean).join(', ');e.target.outerHTML='<div class="done" role="status"><h3>The buyer will see: “Thank you, we’ll call you back'+(wish?' to confirm: '+wish:'')+'”</h3><p style="margin-top:8px">This is a sample, so your inquiry was not sent or saved anywhere.</p></div>';
  
  const dn=$('.done'),r=dn.getBoundingClientRect(),hb=$('header').getBoundingClientRect().bottom;if(r.top<hb||r.bottom>innerHeight)scrollBy(0,r.top-hb-16)}
