@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#03140c">
+<title>NIVARA — sample water advertisement · LLC R. Keren</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="NIVARA — sample water advertisement · LLC R. Keren">
+<meta property="og:description" content="Sample. The product is fictional; the scene is built in 3D.">
+<meta property="og:url" content="https://slagrecovery.com/water-ad-demo/">
+<meta property="og:image" content="https://slagrecovery.com/water-ad-demo/cover-en.jpg">
+<link rel="icon" type="image/png" href="../favicon-32.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#03140c;color-scheme:dark}
+body{color:#eef4ef;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(120% 75% at 50% 38%,#0a3d25 0%,#062717 42%,#03140c 100%) #03140c fixed}
+.page{display:flex;flex-direction:column;height:100vh;height:100svh;min-height:360px;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:6px 16px}
+.firm{font-size:1.0625rem;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+nav{display:flex;margin-left:auto}
+nav a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;text-decoration:none;color:inherit}
+nav b{font:600 .75rem/1 ui-monospace,"IBM Plex Mono",Menlo,Consolas,monospace;letter-spacing:.1em;padding:7px 8px 7px 10px;border-radius:3px;color:#b9cbbf}
+nav a:hover b{color:#fff}
+nav a[aria-current] b{background:#fff;color:#062717}
+a:focus-visible,button:focus-visible{outline:2px solid #c6ee8a;outline-offset:2px}
+main{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;container-type:size;margin:0 8px}
+.frame{position:relative;width:min(100cqw,100cqh * 9 / 16,1080px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;
+  background:#03140c;box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+video{display:block;width:100%;height:100%;object-fit:contain}
+.end{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:fade .5s ease-out}
+.end[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.play{position:absolute;inset:0;width:100%;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.play[hidden]{display:none}
+.play span{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;
+  width:max-content;max-width:94%;min-height:56px;padding:10px 22px 10px 16px;border-radius:40px;text-align:left;line-height:1.25;
+  font-size:1.0625rem;font-weight:600;color:#062717;background:rgba(255,255,255,.95);box-shadow:0 8px 30px rgba(0,0,0,.45);transition:transform .15s}
+.play:hover span{transform:translate(-50%,-50%) scale(1.04)}
+.play em{font-style:normal}
+.play i{flex:none;width:34px;height:34px;border-radius:50%;background:#0a3d25 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M13 10v14l11-7z' fill='%23fff'/%3E%3C/svg%3E") center/cover}
+.note{padding:10px 16px 14px;text-align:center;font-size:.9375rem;line-height:1.45;color:#c5d6cb;text-wrap:balance}
+@media(min-width:900px) and (min-height:700px){header{padding:10px 32px}.firm{font-size:1.1875rem}.note{font-size:1.0625rem;padding:12px 16px 18px}}
+@media(max-height:500px){.play span{font-size:.8125rem;gap:7px;padding:6px 10px 6px 6px;min-height:44px;white-space:nowrap}.play i{width:26px;height:26px}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <p class="firm" translate="no">LLC R. Keren</p>
+  <nav aria-label="Language"><a aria-current="page" href="./" lang="en" aria-label="English"><b>EN</b></a><a href="ru/" lang="ru" aria-label="Русский"><b>RU</b></a></nav>
+</header>
+<main>
+  <div class="frame">
+    <video src="nivara-en.mp4" poster="cover-en.jpg" width="1080" height="1920" preload="metadata" playsinline controls aria-label="NIVARA sparkling water advertisement, 10 seconds"></video>
+    <img class="end" src="end-en.jpg" width="1080" height="1920" alt="" hidden>
+    <button class="play" type="button" hidden data-again="Watch again"><span><i></i><em>Play with sound</em></span></button>
+  </div>
+</main>
+<p class="note">Sample. The product is fictional; the scene is built in 3D.</p>
+</div>
+<script>
+(function(){
+  var v=document.querySelector('video'),b=document.querySelector('.play'),e=document.querySelector('.end'),t=b.querySelector('em'),first=t.textContent;
+  v.controls=false;b.hidden=false;
+  function started(){b.hidden=true;e.hidden=true;t.textContent=first;v.controls=true}
+  // ролик в конце уходит в чёрное: оставляем на экране финальный кадр с названием
+  v.addEventListener('ended',function(){
+    if(document.fullscreenElement)document.exitFullscreen();
+    e.hidden=false;t.textContent=b.dataset.again;b.hidden=false;v.controls=false;
+  });
+  b.addEventListener('click',function(){
+    v.muted=false;v.volume=1;started();
+    var p=v.play();
+    if(p&&p.catch)p.catch(function(){v.controls=false;b.hidden=false});
+  });
+  v.addEventListener('play',started);
+  v.addEventListener('seeking',function(){if(!e.hidden&&v.currentTime>0)started()});
+})();
+</script>
+</body>
+</html>
